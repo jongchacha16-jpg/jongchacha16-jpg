@@ -13,7 +13,7 @@
 | # | 프로젝트 | 한 줄 요약 | 핵심 스택 | 상세 |
 |---|---|---|---|---|
 | 1 | [**표정 분류 CNN → 이모지 매칭** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8) | 3년 묵은 미완성 과제를 버그 수정·재학습으로 완성, 제로샷 LLM과 성능 비교까지 | TensorFlow/Keras | [노션 ↗](https://topaz-soarer-390.notion.site/3cc28debe9df80848e44ff9232978b7c) |
-| 2 | [**Photo2Emoji 서비스** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/photo2emoji-service) | 위 파이프라인을 `POST /predict` API로 제품화 (pytest 10개·Docker 검증) | FastAPI, Docker | [노션 ↗](https://topaz-soarer-390.notion.site/3ff28debe9df8032a368e18059c584cd) |
+| 2 | [**Photo2Emoji 서비스** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/photo2emoji-service) | 위 파이프라인을 `POST /predict` API로 제품화 (pytest 10개·Docker 검증·CI) | FastAPI, Docker, GitHub Actions | [노션 ↗](https://topaz-soarer-390.notion.site/3ff28debe9df8032a368e18059c584cd) |
 | 3 | [**분산 DB 회의실 예약** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/%EB%B6%84%EC%82%B0%EC%B2%98%EB%A6%AC%EC%8B%9C%EC%8A%A4%ED%85%9C_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8) | MongoDB Replica Set failover 실측 + 보안 감사 2회 | MongoDB, Docker | [노션 ↗](https://topaz-soarer-390.notion.site/3ff28debe9df80f2ac09e4bdb2e648a3) |
 | 4 | [**와인 품질 회귀분석** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/%ED%9A%8C%EA%B7%80%EB%B6%84%EC%84%9D_%EC%A1%B0%EB%B3%84%EA%B3%BC%EC%A0%9C) | 두 개 트랙 재검증 — 주장·절차 13건 중 12건 정정 | statsmodels | [노션 ↗](https://topaz-soarer-390.notion.site/3cc28debe9df80e5bf7ecbf4ea0437d0) |
 | 5 | [**뇌졸중 발병 예측** ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/tree/master/%EB%8D%B0%EC%82%AC%ED%94%84_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8) | "정확도 95%의 함정"을 불균형 관점으로 재구축 | scikit-learn | [노션 ↗](https://topaz-soarer-390.notion.site/65628debe9df830eb87381195d7f537e) |
@@ -50,7 +50,9 @@
 #### 🚀 분석을 서비스와 인프라로
 
 - **Photo2Emoji API** — 노트북에서만 돌던 사진 → 감정 → 이모지 파이프라인을 FastAPI로 제품화.
-  `POST /predict`, 웹 데모, **pytest 10개**, venv·Docker 양쪽에서 실측 응답 확인
+  `POST /predict`, 웹 데모, **pytest 10개**, venv·Docker 양쪽에서 실측 응답 확인.
+  [GitHub Actions ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/actions/workflows/ci.yml)로
+  푸시마다 자동 실행하되 **10개 중 4개만** 돕니다 — 나머지 6개는 CNN 가중치가 필요합니다
   *(모델 정확도 자체는 테스트로 단정하지 않았습니다 — 0.5954인 모델에 그런 테스트를 걸면 손댈 때마다 깨집니다)*
 - **분산 DB 회의실 예약 시스템** — MongoDB Replica Set 위의 Flask 앱.
   Docker 3노드로 **failover 약 10초 실측**, 보안 감사를 **두 번** 돌려 1차 5건 + 2차 13건 발견
@@ -83,7 +85,7 @@ OOF AUC 0.95866 → **0.95994**. 목표 0.9600에는 0.00006 미달했고, 그 �
 **분석·모델링** Python · pandas · numpy · scikit-learn · statsmodels · imbalanced-learn
 **GBDT·튜닝** LightGBM · XGBoost · CatBoost · Optuna · 스태킹
 **딥러닝** TensorFlow / Keras · PyTorch
-**서빙·배포** FastAPI · Docker · pytest
+**서빙·배포** FastAPI · Docker · pytest · GitHub Actions
 **데이터베이스** MongoDB (Replica Set · GridFS) · Elasticsearch
 **시각화** matplotlib · seaborn
 **앱 개발** Flutter · Dart
@@ -98,10 +100,17 @@ OOF AUC 0.95866 → **0.95994**. 목표 0.9600에는 0.00006 미달했고, 그 �
   다만 **검색용 SQL이고 분석용 SQL(집계·윈도우 함수)은 아직 없습니다**
 - ✅ **데이터 수집 경험** — CS RAG 튜터에서 MediaWiki API로 206문서 직접 수집.
   나머지 프로젝트는 여전히 공개 데이터셋입니다
-- ✅ **CI** — [CS RAG 튜터에 GitHub Actions 붙였습니다 ↗](https://github.com/jongchacha16-jpg/cs-rag-tutor/actions/workflows/ci.yml) (실측 `123 passed in 2.49s`). DB·API 키 없이 돌고 `.env` 추적 검사도 함께 합니다.
-  다만 **CI가 통과한다고 온전한 것은 아닙니다** — 테스트가 더미 DB를 쓰므로 ORM과 실제
-  스키마가 어긋나는 고장은 구조적으로 못 잡습니다(실제로 컬럼 하나가 빠져 평가 하네스가
-  죽었을 때 테스트는 전부 초록이었습니다). 평가 하네스도 CI 밖입니다
+- ✅ **CI** — 두 저장소에 GitHub Actions를 붙였습니다.
+  [CS RAG 튜터 ↗](https://github.com/jongchacha16-jpg/cs-rag-tutor/actions/workflows/ci.yml)는
+  실측 `123 passed in 2.49s`로 DB·API 키 없이 돌고 `.env` 추적 검사도 함께 합니다.
+  [Photo2Emoji ↗](https://github.com/jongchacha16-jpg/python-data-portfolio/actions/workflows/ci.yml)는
+  pytest에 문서 가드(크리덴셜·절대경로·표기 규칙)를 같이 겁니다.
+  다만 **CI가 통과한다고 온전한 것은 아닙니다.** 양쪽 모두 초록불이 "전부 검증"을 뜻하지
+  않습니다 — CS RAG 튜터는 테스트가 더미 DB를 쓰므로 ORM과 실제 스키마가 어긋나는 고장을
+  구조적으로 못 잡고(실제로 컬럼 하나가 빠져 평가 하네스가 죽었을 때 테스트는 전부
+  초록이었습니다), Photo2Emoji는 가중치가 없어 **10개 중 4개만 실행됩니다.** 그래서
+  후자에는 핵심 테스트가 스킵되면 빌드를 실패시키는 단계를 따로 뒀습니다.
+  평가 하네스는 여전히 CI 밖입니다
 - ✅ **측정 설계** — CS RAG 튜터에서 평가셋을 60항목·과목당 균등으로 재설계하자
   [종합 0.900 뒤에 숨어 있던 과목 편차 ↗](https://github.com/jongchacha16-jpg/cs-rag-tutor/blob/main/PORTFOLIO.md)
   (algorithms 0.600 / 네 과목 1.000)가 드러났습니다. 평가 항목 자체의 결함을 기계로
