@@ -98,7 +98,10 @@ OOF AUC 0.95866 → **0.95994**. 목표 0.9600에는 0.00006 미달했고, 그 �
   다만 **검색용 SQL이고 분석용 SQL(집계·윈도우 함수)은 아직 없습니다**
 - ✅ **데이터 수집 경험** — CS RAG 튜터에서 MediaWiki API로 206문서 직접 수집.
   나머지 프로젝트는 여전히 공개 데이터셋입니다
-- ⬜ **CI** — GitHub Actions로 pytest 자동화. 테스트 123개가 이미 있어 붙이기만 하면 되는 상태입니다
+- ✅ **CI** — [CS RAG 튜터에 GitHub Actions 붙였습니다 ↗](https://github.com/jongchacha16-jpg/cs-rag-tutor/actions/workflows/ci.yml) (실측 `123 passed in 2.49s`). DB·API 키 없이 돌고 `.env` 추적 검사도 함께 합니다.
+  다만 **CI가 통과한다고 온전한 것은 아닙니다** — 테스트가 더미 DB를 쓰므로 ORM과 실제
+  스키마가 어긋나는 고장은 구조적으로 못 잡습니다(실제로 컬럼 하나가 빠져 평가 하네스가
+  죽었을 때 테스트는 전부 초록이었습니다). 평가 하네스도 CI 밖입니다
 - ✅ **측정 설계** — CS RAG 튜터에서 평가셋을 60항목·과목당 균등으로 재설계하자
   [종합 0.900 뒤에 숨어 있던 과목 편차 ↗](https://github.com/jongchacha16-jpg/cs-rag-tutor/blob/main/PORTFOLIO.md)
   (algorithms 0.600 / 네 과목 1.000)가 드러났습니다. 평가 항목 자체의 결함을 기계로
