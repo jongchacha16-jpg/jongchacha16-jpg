@@ -42,6 +42,8 @@
   → 같은 전체 테스트셋 기준 0.5720 → **0.5954 (+4.1%)**, 3년 만에 혼동행렬로 클래스별 성능 확인
 - **자랑하던 RandomForest R² 0.712가 업샘플링을 분할 전에 수행한 누수**였음을 확인
   → 순서만 바로잡으니 **0.548**. 테스트의 59.6%가 훈련에 쌍둥이를 갖고 있었습니다
+- 백포도주에서 품질에 가장 큰 영향으로 나온 `density`가 **공선성 착시**였음을 확인
+  → 짝 변수를 빼면 부호가 뒤집혔고, 걷어내니 핵심 변수는 적포도주와 같았습니다
 
 재구축 노트북은 생성 스크립트 + `nbconvert --execute`로 만들어,
 "실행되지 않는데 출력만 있는 셀"이 생길 수 없게 했습니다.
@@ -85,8 +87,9 @@ OOF AUC 0.95866 → **0.95994**. 목표 0.9600에는 0.00006 미달했고, 그 �
 **분석·모델링** Python · pandas · numpy · scikit-learn · statsmodels · imbalanced-learn
 **GBDT·튜닝** LightGBM · XGBoost · CatBoost · Optuna · 스태킹
 **딥러닝** TensorFlow / Keras · PyTorch
+**LLM·RAG** LangGraph · Langfuse · Anthropic API · Voyage AI 임베딩
 **서빙·배포** FastAPI · Docker · pytest · GitHub Actions
-**데이터베이스** MongoDB (Replica Set · GridFS) · Elasticsearch
+**데이터베이스** PostgreSQL + pgvector · MongoDB (Replica Set · GridFS) · Elasticsearch
 **시각화** matplotlib · seaborn
 **앱 개발** Flutter · Dart
 
